@@ -43,7 +43,7 @@ final class lib_test extends move_testcase {
     private function ask(\stdClass $course, string $area, array $args): bool {
         global $CFG;
 
-        require_once($CFG->dirroot . "/$CFG->admin/tool/hndformatmove/lib.php");
+        require_once($CFG->dirroot . '/admin/tool/hndformatmove/lib.php');
         return tool_hndformatmove_pluginfile($course, null, \context_course::instance($course->id), $area, $args, false);
     }
 

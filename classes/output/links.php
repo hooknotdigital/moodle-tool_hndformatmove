@@ -39,9 +39,7 @@ final class links {
      * @return url
      */
     public static function to(string $page, array $params = []): url {
-        global $CFG;
-
-        return new url("/$CFG->admin/tool/hndformatmove/$page.php", $params);
+        return new url("/admin/tool/hndformatmove/$page.php", $params);
     }
 
     /**

@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $ADMIN->add('courses', new admin_externalpage(
     'toolhndformatmove',
     new lang_string('pluginname', 'tool_hndformatmove'),
-    new moodle_url("/$CFG->admin/tool/hndformatmove/index.php"),
+    new moodle_url('/admin/tool/hndformatmove/index.php'),
     'tool/hndformatmove:view'
 ));

@@ -23,7 +23,7 @@
     * boxes: messages with title, lines and link (url, text)
     * formats: rows with name, version, count, state and url
     * faults: parts with title, faults (text, when, cause, where) and choices
-    * filter: url, clearurl, name, and the lists formats, categories and shows (value, text, selected)
+    * filter: url, clearurl, name, selectclass (the style of a list), and the lists formats, categories and shows (value, text, selected)
     * count: how many courses there are, in words
     * hascourses: whether there are any
     * hasactive: whether active learners are counted
@@ -82,6 +82,7 @@
         "filter": {
             "url": "#",
             "clearurl": "#",
+            "selectclass": "form-select",
             "name": "",
             "formats": [
                 {
@@ -146,7 +147,7 @@
 <div class="tool-hndformatmove">
     {{#boxes}}
         <div class="alert alert-warning">
-            <p class="fw-bold font-weight-bold mb-1">{{title}}</p>
+            <p class="mb-1"><strong>{{title}}</strong></p>
             {{#lines}}<p class="mb-1">{{.}}</p>{{/lines}}
             {{#link}}<p class="mb-0"><a href="{{url}}">{{text}}</a></p>{{/link}}
         </div>
@@ -192,13 +193,13 @@
         <form method="get" action="{{url}}" class="tool-hndformatmove-filter mb-3">
             <div>
                 <label for="tool_hndformatmove-format">{{#str}}colformat, tool_hndformatmove{{/str}}</label>
-                <select id="tool_hndformatmove-format" name="format" class="custom-select form-select">
+                <select id="tool_hndformatmove-format" name="format" class="{{selectclass}}">
                     {{#formats}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{text}}</option>{{/formats}}
                 </select>
             </div>
             <div>
                 <label for="tool_hndformatmove-category">{{#str}}colcategory, tool_hndformatmove{{/str}}</label>
-                <select id="tool_hndformatmove-category" name="category" class="custom-select form-select">
+                <select id="tool_hndformatmove-category" name="category" class="{{selectclass}}">
                     {{#categories}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{{text}}}</option>{{/categories}}
                 </select>
             </div>
@@ -208,7 +209,7 @@
             </div>
             <div>
                 <label for="tool_hndformatmove-show">{{#str}}filtershow, tool_hndformatmove{{/str}}</label>
-                <select id="tool_hndformatmove-show" name="show" class="custom-select form-select">
+                <select id="tool_hndformatmove-show" name="show" class="{{selectclass}}">
                     {{#shows}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{text}}</option>{{/shows}}
                 </select>
             </div>

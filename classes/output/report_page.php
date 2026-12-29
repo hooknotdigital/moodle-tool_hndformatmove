@@ -198,10 +198,8 @@ class report_page implements renderable, templatable {
      * @return array
      */
     private function make_link(string $section, string $string): array {
-        global $CFG;
-
         return [
-            'url' => (new url("/$CFG->admin/settings.php", ['section' => $section]))->out(false),
+            'url' => (new url('/admin/settings.php', ['section' => $section]))->out(false),
             'text' => get_string($string, 'tool_hndformatmove'),
         ];
     }
@@ -273,6 +271,8 @@ class report_page implements renderable, templatable {
      * @return array
      */
     private function get_filter_form(array $categories): array {
+        global $CFG;
+
         $known = formats::instance();
         $formats = array_keys($this->formats);
         $names = array_combine($formats, array_map(static fn($format) => $known->get_name($format), $formats));
@@ -282,6 +282,8 @@ class report_page implements renderable, templatable {
             'url' => links::to('index')->out(false),
             'clearurl' => links::to('index', ['format' => course_report::ALLFORMATS])->out(false),
             'name' => $this->filters['name'],
+            // Moodle 5.0 gave lists another class and reports the old one as outdated.
+            'selectclass' => $CFG->branch >= 500 ? 'form-select' : 'custom-select',
             'formats' => $this->get_options([course_report::ALLFORMATS => $all] + $names, 'format'),
             'categories' => $this->get_options([0 => $all] + $categories, 'category'),
             'shows' => $this->get_options(array_combine(course_report::SHOW, $show), 'show'),
