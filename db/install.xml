@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="admin/tool/hndformatmove/db" VERSION="20261228" COMMENT="XMLDB file for Course format move"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="tool_hndformatmove_run" COMMENT="One job: move courses, take copies or take courses back">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="action" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="move, copy or back"/>
+        <FIELD NAME="sourceformat" TYPE="char" LENGTH="21" NOTNULL="true" SEQUENCE="false" COMMENT="The format to leave, to copy or to go back to"/>
+        <FIELD NAME="targetformat" TYPE="char" LENGTH="21" NOTNULL="false" SEQUENCE="false" COMMENT="The format to move to"/>
+        <FIELD NAME="settings" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What was chosen, as JSON"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="preparing, ready, running, stopped or finished"/>
+        <FIELD NAME="reason" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Why the tool stopped it by itself"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The work is done as this person. 0 after a privacy deletion"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timestarted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timefinished" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeactive" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The last time that anything happened"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="status" UNIQUE="false" FIELDS="status"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="tool_hndformatmove_course" COMMENT="One course in one run">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="runid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Stays when the course is deleted"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="new, ready, ask, held, waiting, running, done, skipped, failed or left"/>
+        <FIELD NAME="reason" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Key of a reason"/>
+        <FIELD NAME="errortype" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="Class of an error, never its message"/>
+        <FIELD NAME="details" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Numbers from the trial, as JSON"/>
+        <FIELD NAME="copyid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="The copy that was made or is used"/>
+        <FIELD NAME="attempts" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timestarted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timefinished" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="runid" TYPE="foreign" FIELDS="runid" REFTABLE="tool_hndformatmove_run" REFFIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+        <KEY NAME="copyid" TYPE="foreign" FIELDS="copyid" REFTABLE="tool_hndformatmove_copy" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="runid-courseid" UNIQUE="true" FIELDS="runid, courseid"/>
+        <INDEX NAME="runid-status" UNIQUE="false" FIELDS="runid, status"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="tool_hndformatmove_copy" COMMENT="A safe copy of what one format keeps about one course">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="sourceformat" TYPE="char" LENGTH="21" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="sourceversion" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="The version of the format that was installed"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="writing or complete"/>
+        <FIELD NAME="contenthash" TYPE="char" LENGTH="40" NOTNULL="false" SEQUENCE="false" COMMENT="Of all values and files"/>
+        <FIELD NAME="pictures" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="icons" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="movedto" TYPE="char" LENGTH="21" NOTNULL="false" SEQUENCE="false" COMMENT="The format that the course was moved to with this copy"/>
+        <FIELD NAME="shape" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The course just before the move, as JSON"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemoved" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeback" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid-sourceformat-status" UNIQUE="false" FIELDS="courseid, sourceformat, status"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="tool_hndformatmove_value" COMMENT="One saved value of a copy">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="copyid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="store" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="core, own or blockpos"/>
+        <FIELD NAME="sectionid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for a setting of the course"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="value" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="copyid" TYPE="foreign" FIELDS="copyid" REFTABLE="tool_hndformatmove_copy" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="copyid-store-sectionid-name" UNIQUE="true" FIELDS="copyid, store, sectionid, name"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

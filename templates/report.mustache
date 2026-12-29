@@ -1,0 +1,293 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_hndformatmove/report
+
+    All courses with what their formats keep for them.
+
+    Context variables required for this template:
+    * boxes: messages with title, lines and link (url, text)
+    * formats: rows with name, version, count, state and url
+    * faults: parts with title, faults (text, when, cause, where) and choices
+    * filter: url, clearurl, name, and the lists formats, categories and shows (value, text, selected)
+    * count: how many courses there are, in words
+    * hascourses: whether there are any
+    * hasactive: whether active learners are counted
+    * activehelp: HTML of a help button
+    * rows: courses, with ready HTML for tick, name and category
+    * canmove: whether there are tick boxes, and buttons for ticked courses
+    * toggle: HTML of the box that ticks all
+    * action: address of the form
+    * sesskey: the session key
+    * hidden: the filters as name and value
+    * canmoveall: whether there are buttons for the whole list
+    * trymoveall: text of a button
+    * trycopyall: text of a button
+    * paging: HTML
+    * download: HTML
+
+    Example context (json):
+    {
+        "boxes": [
+            {
+                "title": "Do not uninstall Tiles while courses use it.",
+                "lines": [
+                    "Uninstalling moves all 12 courses to Custom sections at once."
+                ],
+                "link": {
+                    "url": "#",
+                    "text": "Show the courses without a safe copy"
+                }
+            }
+        ],
+        "formats": [
+            {
+                "name": "Tiles",
+                "version": "2026012570",
+                "count": "12",
+                "state": "2 faults found",
+                "url": "#"
+            }
+        ],
+        "faults": [
+            {
+                "title": "2 known faults of Tiles",
+                "faults": [
+                    {
+                        "text": "Teachers cannot change the picture or icon of a tile.",
+                        "when": "On this Moodle",
+                        "cause": "It asks for a part that Moodle removed.",
+                        "where": "Found in amd/src/edit_icon_picker.js"
+                    }
+                ],
+                "choices": [
+                    "Move the courses to Custom sections with this tool."
+                ]
+            }
+        ],
+        "filter": {
+            "url": "#",
+            "clearurl": "#",
+            "name": "",
+            "formats": [
+                {
+                    "value": "tiles",
+                    "text": "Tiles",
+                    "selected": true
+                }
+            ],
+            "categories": [
+                {
+                    "value": 0,
+                    "text": "All",
+                    "selected": true
+                }
+            ],
+            "shows": [
+                {
+                    "value": "all",
+                    "text": "All",
+                    "selected": true
+                }
+            ]
+        },
+        "count": "1 course",
+        "hascourses": true,
+        "hasactive": true,
+        "activehelp": "",
+        "rows": [
+            {
+                "tick": "",
+                "name": "Fire safety",
+                "url": "#",
+                "hidden": false,
+                "category": "Safety",
+                "format": "Tiles",
+                "sections": "12",
+                "isknown": true,
+                "pictures": "9",
+                "icons": "3",
+                "hasactive": true,
+                "active": "148",
+                "notes": "4 without a name"
+            }
+        ],
+        "canmove": true,
+        "toggle": "",
+        "action": "#",
+        "sesskey": "abc",
+        "hidden": [
+            {
+                "name": "format",
+                "value": "tiles"
+            }
+        ],
+        "canmoveall": true,
+        "trymoveall": "Try a move for the course in this list",
+        "trycopyall": "Take a safe copy of the course in this list",
+        "paging": "",
+        "download": ""
+    }
+}}
+<div class="tool-hndformatmove">
+    {{#boxes}}
+        <div class="alert alert-warning">
+            <p class="fw-bold font-weight-bold mb-1">{{title}}</p>
+            {{#lines}}<p class="mb-1">{{.}}</p>{{/lines}}
+            {{#link}}<p class="mb-0"><a href="{{url}}">{{text}}</a></p>{{/link}}
+        </div>
+    {{/boxes}}
+
+    <h3>{{#str}}formatsonsite, tool_hndformatmove{{/str}}</h3>
+    <table class="table tool-hndformatmove-table">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}colformat, tool_hndformatmove{{/str}}</th>
+                <th scope="col">{{#str}}colcourses, tool_hndformatmove{{/str}}</th>
+                <th scope="col">{{#str}}colstate, tool_hndformatmove{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#formats}}
+                <tr>
+                    <th scope="row"><a href="{{url}}">{{name}}</a> {{version}}</th>
+                    <td data-label="{{#cleanstr}}colcourses, tool_hndformatmove{{/cleanstr}}">{{count}}</td>
+                    <td data-label="{{#cleanstr}}colstate, tool_hndformatmove{{/cleanstr}}">{{state}}</td>
+                </tr>
+            {{/formats}}
+        </tbody>
+    </table>
+
+    <div id="tool_hndformatmove-faults">
+        {{#faults}}
+            <details class="mb-3">
+                <summary>{{title}}</summary>
+                <ul>
+                    {{#faults}}<li>{{text}} {{when}}. {{cause}} {{where}}</li>{{/faults}}
+                </ul>
+                <p class="mb-1">{{#str}}choices, tool_hndformatmove{{/str}}</p>
+                <ul>
+                    {{#choices}}<li>{{.}}</li>{{/choices}}
+                </ul>
+            </details>
+        {{/faults}}
+    </div>
+
+    <h3>{{#str}}colcourses, tool_hndformatmove{{/str}}</h3>
+    {{#filter}}
+        <form method="get" action="{{url}}" class="tool-hndformatmove-filter mb-3">
+            <div>
+                <label for="tool_hndformatmove-format">{{#str}}colformat, tool_hndformatmove{{/str}}</label>
+                <select id="tool_hndformatmove-format" name="format" class="custom-select form-select">
+                    {{#formats}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{text}}</option>{{/formats}}
+                </select>
+            </div>
+            <div>
+                <label for="tool_hndformatmove-category">{{#str}}colcategory, tool_hndformatmove{{/str}}</label>
+                <select id="tool_hndformatmove-category" name="category" class="custom-select form-select">
+                    {{#categories}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{{text}}}</option>{{/categories}}
+                </select>
+            </div>
+            <div>
+                <label for="tool_hndformatmove-name">{{#str}}filtername, tool_hndformatmove{{/str}}</label>
+                <input id="tool_hndformatmove-name" type="text" name="name" value="{{name}}" class="form-control">
+            </div>
+            <div>
+                <label for="tool_hndformatmove-show">{{#str}}filtershow, tool_hndformatmove{{/str}}</label>
+                <select id="tool_hndformatmove-show" name="show" class="custom-select form-select">
+                    {{#shows}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{text}}</option>{{/shows}}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-secondary">{{#str}}filter, tool_hndformatmove{{/str}}</button>
+        </form>
+    {{/filter}}
+
+    {{^hascourses}}
+        <p>{{#str}}nocourses, tool_hndformatmove{{/str}}
+            <a href="{{filter.clearurl}}">{{#str}}clearfilters, tool_hndformatmove{{/str}}</a></p>
+    {{/hascourses}}
+    {{#hascourses}}
+        <p>{{count}}</p>
+        <form method="post" action="{{action}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            {{#hidden}}<input type="hidden" name="{{name}}" value="{{value}}">{{/hidden}}
+            {{#canmove}}<div class="tool-hndformatmove-all">{{{toggle}}}</div>{{/canmove}}
+            <table class="table tool-hndformatmove-table" id="tool_hndformatmove-courses">
+                <caption class="accesshide">{{#str}}colcourses, tool_hndformatmove{{/str}}</caption>
+                <thead>
+                    <tr>
+                        {{#canmove}}<td></td>{{/canmove}}
+                        <th scope="col">{{#str}}colcourse, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colcategory, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colformat, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colsections, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colpictures, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colicons, tool_hndformatmove{{/str}}</th>
+                        {{#hasactive}}
+                            <th scope="col">{{#str}}colactive, tool_hndformatmove{{/str}} {{{activehelp}}}</th>
+                        {{/hasactive}}
+                        <th scope="col">{{#str}}colnotes, tool_hndformatmove{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr>
+                            {{#canmove}}<td>{{{tick}}}</td>{{/canmove}}
+                            <th scope="row">
+                                <a href="{{url}}">{{{name}}}</a>
+                                {{#hidden}}{{#str}}hiddencourse, tool_hndformatmove{{/str}}{{/hidden}}
+                            </th>
+                            <td data-label="{{#cleanstr}}colcategory, tool_hndformatmove{{/cleanstr}}">{{{category}}}</td>
+                            <td data-label="{{#cleanstr}}colformat, tool_hndformatmove{{/cleanstr}}">{{format}}</td>
+                            <td data-label="{{#cleanstr}}colsections, tool_hndformatmove{{/cleanstr}}">{{sections}}</td>
+                            {{#isknown}}
+                                <td data-label="{{#cleanstr}}colpictures, tool_hndformatmove{{/cleanstr}}">{{pictures}}</td>
+                                <td data-label="{{#cleanstr}}colicons, tool_hndformatmove{{/cleanstr}}">{{icons}}</td>
+                            {{/isknown}}
+                            {{^isknown}}
+                                <td data-label="{{#cleanstr}}colpictures, tool_hndformatmove{{/cleanstr}}"><span
+                                    class="accesshide">{{#str}}notknown, tool_hndformatmove{{/str}}</span></td>
+                                <td data-label="{{#cleanstr}}colicons, tool_hndformatmove{{/cleanstr}}"><span
+                                    class="accesshide">{{#str}}notknown, tool_hndformatmove{{/str}}</span></td>
+                            {{/isknown}}
+                            {{#hasactive}}
+                                <td data-label="{{#cleanstr}}colactive, tool_hndformatmove{{/cleanstr}}">{{active}}</td>
+                            {{/hasactive}}
+                            <td data-label="{{#cleanstr}}colnotes, tool_hndformatmove{{/cleanstr}}">{{notes}}</td>
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+            {{#canmoveall}}
+                <div class="tool-hndformatmove-buttons mb-3">
+                    {{#canmove}}
+                        <button type="submit" name="action" value="trymove" class="btn btn-primary">{{!
+                            }}{{#str}}trymove, tool_hndformatmove{{/str}}</button>
+                    {{/canmove}}
+                    <button type="submit" name="action" value="trymoveall" class="btn btn-secondary">{{trymoveall}}</button>
+                    {{#canmove}}
+                        <button type="submit" name="action" value="trycopy" class="btn btn-secondary">{{!
+                            }}{{#str}}trycopy, tool_hndformatmove{{/str}}</button>
+                    {{/canmove}}
+                    <button type="submit" name="action" value="trycopyall" class="btn btn-secondary">{{trycopyall}}</button>
+                </div>
+            {{/canmoveall}}
+        </form>
+        {{{paging}}}
+        {{{download}}}
+    {{/hascourses}}
+</div>

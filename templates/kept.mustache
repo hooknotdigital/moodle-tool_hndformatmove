@@ -1,0 +1,86 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_hndformatmove/kept
+
+    The list of safe copies.
+
+    Context variables required for this template:
+    * url: address of the filter
+    * name: what the filter says
+    * hasrows: whether there are any
+    * rows: copies with url, name (HTML), format, day, pictures, icons and state
+    * paging: HTML
+
+    Example context (json):
+    {
+        "url": "#",
+        "name": "",
+        "hasrows": true,
+        "rows": [
+            {
+                "url": "#",
+                "name": "Fire safety",
+                "format": "Tiles",
+                "day": "28 December 2026",
+                "pictures": "9",
+                "icons": "3",
+                "state": "Moved"
+            }
+        ],
+        "paging": ""
+    }
+}}
+<div class="tool-hndformatmove">
+    <p>{{#str}}keptnote, tool_hndformatmove{{/str}}</p>
+    <form method="get" action="{{url}}" class="tool-hndformatmove-filter mb-3">
+        <div>
+            <label for="tool_hndformatmove-name">{{#str}}filtername, tool_hndformatmove{{/str}}</label>
+            <input id="tool_hndformatmove-name" type="text" name="name" value="{{name}}" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-secondary">{{#str}}filter, tool_hndformatmove{{/str}}</button>
+    </form>
+    {{^hasrows}}<p>{{#str}}nocopies, tool_hndformatmove{{/str}}</p>{{/hasrows}}
+    {{#hasrows}}
+        <table class="table tool-hndformatmove-table" id="tool_hndformatmove-kept">
+            <caption class="accesshide">{{#str}}tabkept, tool_hndformatmove{{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}colcourse, tool_hndformatmove{{/str}}</th>
+                    <th scope="col">{{#str}}colformat, tool_hndformatmove{{/str}}</th>
+                    <th scope="col">{{#str}}colwhen, tool_hndformatmove{{/str}}</th>
+                    <th scope="col">{{#str}}colpictures, tool_hndformatmove{{/str}}</th>
+                    <th scope="col">{{#str}}colicons, tool_hndformatmove{{/str}}</th>
+                    <th scope="col">{{#str}}colstate, tool_hndformatmove{{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                    <tr>
+                        <th scope="row"><a href="{{url}}">{{{name}}}</a></th>
+                        <td data-label="{{#cleanstr}}colformat, tool_hndformatmove{{/cleanstr}}">{{format}}</td>
+                        <td data-label="{{#cleanstr}}colwhen, tool_hndformatmove{{/cleanstr}}">{{day}}</td>
+                        <td data-label="{{#cleanstr}}colpictures, tool_hndformatmove{{/cleanstr}}">{{pictures}}</td>
+                        <td data-label="{{#cleanstr}}colicons, tool_hndformatmove{{/cleanstr}}">{{icons}}</td>
+                        <td data-label="{{#cleanstr}}colstate, tool_hndformatmove{{/cleanstr}}">{{state}}</td>
+                    </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+        {{{paging}}}
+    {{/hasrows}}
+</div>

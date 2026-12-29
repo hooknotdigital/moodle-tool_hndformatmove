@@ -1,0 +1,107 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_hndformatmove/keptcopy
+
+    One safe copy.
+
+    Context variables required for this template:
+    * course: name of the course (HTML)
+    * courseurl: address of the course
+    * format: the format it came from
+    * when: when it was taken
+    * state: what happened afterwards
+    * pictures: how many
+    * icons: how many
+    * settings: name and value
+    * hassettings: whether there are any
+    * sections: name (HTML), picture (address), icon and missing
+    * canmove: whether there are buttons
+    * action: address of the form
+    * sesskey: the session key
+    * backtext: text of a button
+    * listurl: address of the list
+
+    Example context (json):
+    {
+        "course": "Fire safety",
+        "courseurl": "#",
+        "format": "Tiles",
+        "when": "28 December 2026, 10:00 AM",
+        "state": "Moved",
+        "pictures": "9",
+        "icons": "3",
+        "settings": [
+            {
+                "name": "hiddensections",
+                "value": "1"
+            }
+        ],
+        "hassettings": true,
+        "sections": [
+            {
+                "name": "Alarms",
+                "picture": null,
+                "icon": "bell",
+                "missing": false
+            }
+        ],
+        "canmove": true,
+        "action": "#",
+        "sesskey": "abc",
+        "backtext": "Go back to Tiles",
+        "listurl": "#"
+    }
+}}
+<div class="tool-hndformatmove">
+    <p><a href="{{listurl}}">{{#str}}allcopies, tool_hndformatmove{{/str}}</a></p>
+    <h3><a href="{{courseurl}}">{{{course}}}</a></h3>
+    <dl class="tool-hndformatmove-facts">
+        <dt>{{#str}}colformat, tool_hndformatmove{{/str}}</dt><dd>{{format}}</dd>
+        <dt>{{#str}}colwhen, tool_hndformatmove{{/str}}</dt><dd>{{when}}</dd>
+        <dt>{{#str}}colstate, tool_hndformatmove{{/str}}</dt><dd>{{state}}</dd>
+        <dt>{{#str}}colpictures, tool_hndformatmove{{/str}}</dt><dd>{{pictures}}</dd>
+        <dt>{{#str}}colicons, tool_hndformatmove{{/str}}</dt><dd>{{icons}}</dd>
+    </dl>
+    {{#hassettings}}
+        <details class="mb-3">
+            <summary>{{#str}}savedsettings, tool_hndformatmove{{/str}}</summary>
+            <dl class="tool-hndformatmove-facts">
+                {{#settings}}<dt>{{name}}</dt><dd>{{value}}</dd>{{/settings}}
+            </dl>
+        </details>
+    {{/hassettings}}
+    <ul class="list-unstyled tool-hndformatmove-sections">
+        {{#sections}}
+            <li>
+                {{#picture}}<a href="{{picture}}"><img src="{{picture}}" alt="" loading="lazy" width="96">{{!
+                    }}<span class="accesshide">{{#str}}showpicture, tool_hndformatmove{{/str}}</span></a>{{/picture}}
+                <span>{{{name}}}</span>
+                {{#icon}}<span>{{#str}}iconname, tool_hndformatmove, {{icon}}{{/str}}</span>{{/icon}}
+                {{#missing}}<span>{{#str}}picturemissing, tool_hndformatmove{{/str}}</span>{{/missing}}
+            </li>
+        {{/sections}}
+    </ul>
+    {{#canmove}}
+        <form method="post" action="{{action}}" class="tool-hndformatmove-buttons">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" name="action" value="back" class="btn btn-primary">{{backtext}}</button>
+            <button type="submit" name="action" value="delete" class="btn btn-secondary">{{!
+                }}{{#str}}deletecopy, tool_hndformatmove{{/str}}</button>
+        </form>
+    {{/canmove}}
+</div>

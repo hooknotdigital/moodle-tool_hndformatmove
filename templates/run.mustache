@@ -1,0 +1,176 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_hndformatmove/run
+
+    One run: its trial, its progress or its results.
+
+    Context variables required for this template:
+    * title: what the run does
+    * action: address of the form
+    * sesskey: the session key
+    * page: which page of the list
+    * canmove: whether there are buttons
+    * states: lines with the number of courses in each state
+    * reason: why the tool stopped the run by itself
+    * istrial: whether nothing has been changed yet
+    * made: when the trial was worked out
+    * parts: parts of the trial with title and lines
+    * notes: more sentences
+    * haslayout: whether the layout can be chosen
+    * preparing: how far a long trial has got
+    * progress: text, now and quiet
+    * rows: courses with id, name (HTML), url, state, reason, cantick, facts and changes
+    * hasrows: whether there are any
+    * paging: HTML
+    * refreshurl: address of this page
+    * buttons: action, class and text
+
+    Example context (json):
+    {
+        "title": "Trial run: move 40 courses from Tiles to Custom sections",
+        "action": "#",
+        "sesskey": "abc",
+        "page": 0,
+        "canmove": true,
+        "states": [
+            "Held: 2",
+            "Ready: 38"
+        ],
+        "reason": "",
+        "istrial": true,
+        "made": "Worked out on 28 December 2026.",
+        "parts": [
+            {
+                "title": "What stays the same",
+                "lines": [
+                    "Sections, activities and grades."
+                ]
+            }
+        ],
+        "notes": [
+            "Learners used 25 of these courses."
+        ],
+        "haslayout": true,
+        "preparing": "",
+        "progress": null,
+        "rows": [
+            {
+                "id": 5,
+                "name": "Induction",
+                "url": "#",
+                "state": "Held",
+                "reason": "A backup is running.",
+                "cantick": false,
+                "facts": [
+                    "Pictures: 3"
+                ],
+                "changes": []
+            }
+        ],
+        "hasrows": true,
+        "paging": "",
+        "refreshurl": "#",
+        "buttons": [
+            {
+                "action": "startmove",
+                "class": "btn-primary",
+                "text": "Start the move"
+            }
+        ]
+    }
+}}
+<div class="tool-hndformatmove">
+    <h3>{{title}}</h3>
+    {{#istrial}}<p><strong>{{#str}}nothingchanged, tool_hndformatmove{{/str}}</strong> {{made}}</p>{{/istrial}}
+    {{#reason}}<div class="alert alert-warning">{{.}}</div>{{/reason}}
+    {{#preparing}}<p>{{.}} {{#str}}refreshsoon, tool_hndformatmove{{/str}} <a href="{{refreshurl}}">{{!
+        }}{{#str}}refresh, tool_hndformatmove{{/str}}</a></p>{{/preparing}}
+    {{#progress}}
+        <p>{{text}} {{{now}}} <a href="{{refreshurl}}">{{#str}}refresh, tool_hndformatmove{{/str}}</a></p>
+        {{#quiet}}<div class="alert alert-warning">{{.}}</div>{{/quiet}}
+    {{/progress}}
+    <ul class="list-unstyled tool-hndformatmove-states">
+        {{#states}}<li>{{.}}</li>{{/states}}
+    </ul>
+    {{#parts}}
+        <h4>{{title}}</h4>
+        {{#lines}}<p>{{.}}</p>{{/lines}}
+    {{/parts}}
+    {{#notes}}<p>{{.}}</p>{{/notes}}
+
+    <form method="post" action="{{action}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="page" value="{{page}}">
+        {{#canmove}}{{#haslayout}}
+            <fieldset class="mb-3">
+                <legend class="h4">{{#str}}layout, tool_hndformatmove{{/str}}</legend>
+                <div>
+                    <input type="radio" name="onepage" value="0" id="tool_hndformatmove-manypages" checked>
+                    <label for="tool_hndformatmove-manypages">{{#str}}layoutmanypages, tool_hndformatmove{{/str}}</label>
+                </div>
+                <div>
+                    <input type="radio" name="onepage" value="1" id="tool_hndformatmove-onepage">
+                    <label for="tool_hndformatmove-onepage">{{#str}}layoutonepage, tool_hndformatmove{{/str}}</label>
+                </div>
+            </fieldset>
+        {{/haslayout}}{{/canmove}}
+
+        {{#hasrows}}
+            <h4>{{#str}}colcourses, tool_hndformatmove{{/str}}</h4>
+            <table class="table tool-hndformatmove-table" id="tool_hndformatmove-run">
+                <caption class="accesshide">{{#str}}colcourses, tool_hndformatmove{{/str}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}colcourse, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colstate, tool_hndformatmove{{/str}}</th>
+                        <th scope="col">{{#str}}colnotes, tool_hndformatmove{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr>
+                            <th scope="row">
+                                {{#cantick}}
+                                    <input type="checkbox" name="courses[]" value="{{id}}" id="tool_hndformatmove-course-{{id}}">
+                                    <label for="tool_hndformatmove-course-{{id}}" class="accesshide">{{!
+                                        }}{{#str}}selectcourseplain, tool_hndformatmove{{/str}} {{{name}}}</label>
+                                {{/cantick}}
+                                {{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}
+                                {{^url}}{{{name}}}{{/url}}
+                            </th>
+                            <td data-label="{{#cleanstr}}colstate, tool_hndformatmove{{/cleanstr}}">{{state}}</td>
+                            <td data-label="{{#cleanstr}}colnotes, tool_hndformatmove{{/cleanstr}}">{{!
+                                }}{{#reason}}<div>{{.}}</div>{{/reason}}{{!
+                                }}{{#changes}}<div>{{.}}</div>{{/changes}}{{!
+                                }}{{#facts}}<span class="tool-hndformatmove-fact">{{.}}</span> {{/facts}}{{!
+                            }}</td>
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        {{/hasrows}}
+        {{#canmove}}
+            <div class="tool-hndformatmove-buttons mb-3">
+                {{#buttons}}
+                    <button type="submit" name="action" value="{{action}}" class="btn {{class}}">{{text}}</button>
+                {{/buttons}}
+            </div>
+        {{/canmove}}
+    </form>
+    {{{paging}}}
+</div>
