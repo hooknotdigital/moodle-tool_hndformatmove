@@ -43,6 +43,10 @@
     vertical-align: middle;
 }
 
+.tool-hndformatmove-layout div {
+    margin-bottom: 0.5rem;
+}
+
 .tool-hndformatmove-states li,
 .tool-hndformatmove-fact {
     display: inline-block;

@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0 (2026-12-30)
+## 0.1.0 (2027-01-02)
 
 The first version. It has been run on test sites with Moodle 4.5, 5.2 and 5.3, not on a live site.
 

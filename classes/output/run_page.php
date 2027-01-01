@@ -104,7 +104,10 @@ class run_page implements renderable, templatable {
             run::PREPARING => ['preparing' => $this->get_preparing($total), 'buttons' => [$this->make_button('discard')]],
             run::READY => $this->get_trial(),
             run::RUNNING => ['progress' => $this->get_progress($total), 'buttons' => [$this->make_button('stop', 'btn-primary')]],
-            run::STOPPED => ['buttons' => [$this->make_button('carryon', 'btn-primary'), $this->make_button('end')]],
+            run::STOPPED => [
+                'progress' => ['text' => get_string('runstate_stopped', 'tool_hndformatmove') . '.', 'now' => '', 'quiet' => ''],
+                'buttons' => [$this->make_button('carryon', 'btn-primary'), $this->make_button('end')],
+            ],
             default => $this->get_result(),
         };
     }

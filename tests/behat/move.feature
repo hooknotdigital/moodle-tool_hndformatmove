@@ -70,6 +70,7 @@ Feature: Move courses out of a format
     And I am on the "tool_hndformatmove > Runs" page
     Then I should see "Stopped" in the "Mia Manager" "table_row"
     And I click on "a" "css_element" in the "Mia Manager" "table_row"
+    And I should see "Stopped." in the "region-main" "region"
     And I should see "Waiting" in the "First aid" "table_row"
     And I press "Carry on"
     And I should see "Done: 0 of 2."
