@@ -36,7 +36,8 @@
 }
 
 .tool-hndformatmove-all input[type="checkbox"],
-.tool-hndformatmove-table input[type="checkbox"] {
+.tool-hndformatmove-table input[type="checkbox"],
+.tool-hndformatmove-layout input[type="radio"] {
     width: 24px;
     height: 24px;
     vertical-align: middle;
